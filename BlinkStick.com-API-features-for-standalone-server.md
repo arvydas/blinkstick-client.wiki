@@ -4,13 +4,13 @@ BlinkStick Client application can be configured to connect to standalone BlinkSt
 
 Download the latest release of BlinkStick Client application.
 
-[BlinkStickClient-Setup-2.0-rc8-x86.exe](http://www.blinkstick.com/system/releases/windows/BlinkStickClient-Setup-2.0-rc8-x86.exe)
+[BlinkStickClient-Setup-2.0-rc9-x86.exe](http://www.blinkstick.com/system/releases/windows/BlinkStickClient-Setup-2.0-rc9-x86.exe)
 
 ### Standalone server
 
 Download standalone server release:
 
-[blinkstick-server-standalone-0.4.zip](http://www.blinkstick.com/system/releases/windows/blinkstick-server-standalone-0.4.zip)
+[blinkstick-server-standalone-0.5.zip](http://www.blinkstick.com/system/releases/windows/blinkstick-server-standalone-0.5.zip)
 
 Install [https://nodejs.org/en/](Node.js) and start server by running start.bat contained within the zip file.
 
@@ -38,19 +38,17 @@ http://127.0.0.1:3000/update
 
 ### Parameters
 
-* **(!) device** - The API key of the device you want to control 
-* **(!!) status** - accepted value is "off" to turn off BlinkStick
-* **(!!) color** - color to send to the device as RGB value (rrggbb) or named color
-* **(!!) pattern** - name of the pattern you want to play
+* **device** - The API key of the device you want to control. If you do not supply this parameter all devices will be updated.
+* **(!) status** - accepted value is "off" to turn off BlinkStick
+* **(!) color** - color to send to the device as RGB value (rrggbb) or named color
+* **(!) pattern** - name of the pattern you want to play
 * **firstLed** - override index of first LED to control. Available values are [0..63]. Defaults to value specified in the notification.
 * **lastLed** - override index of last LED to control. Available values are [0..63]. Defaults to value specified in the notification.
 * **channel** - override channel to control. Applies only to BlinkStick Pro. Available values are [0..2]. Defaults to value specified in the notification.
 * **repeat** - number of times to repeat pattern. Set value to "loop" to loop indefinitely until another pattern is sent or specify a number larger then 0 to play pattern that many times.
 * **duration** - duration to repeat pattern in milliseconds. Applies only to patterns. Can use only one **repeat** or **duration** parameter.
 
-(!) - required parameter
-
-(!!) - at least one of the supplied parameters is required
+(!) - at least one of the supplied parameters is required
 
 ### Examples
 
@@ -69,6 +67,10 @@ Set BlinkStick blue and override LED indexes:
 Play pattern "police":
 
 `curl "http://127.0.0.1:3000/update?device=1234&pattern=police"`
+
+Play pattern "police" on all connected BlinkSticks:
+
+`curl "http://127.0.0.1:3000/update?pattern=police"`
 
 Play pattern "police" 5 times:
 
